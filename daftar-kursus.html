@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Kursus - EdusmartFatur</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffc107 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Page Title */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-section h5 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-filter {
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #2c3e50;
+        }
+
+        .btn-filter:hover,
+        .btn-filter.active {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Course Cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-header::before {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            min-height: 50px;
+        }
+
+        .card-category {
+            display: inline-block;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f5576c;
+            margin: 15px 0;
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        .instructor {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-detail {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-detail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+            color: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .page-link {
+            color: #667eea;
+            border-radius: 10px;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .page-link:hover,
+        .page-link.active {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #bbb;
+        }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            border-radius: 25px;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-header {
+                height: 130px;
+            }
+
+            .btn-filter {
+                margin-right: 5px;
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-book-half"></i>
+                EdusmartFatur
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house-fill"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="daftar-kursus.html">
+                            <i class="bi bi-collection-fill"></i> Daftar Kursus
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kontak.html">
+                            <i class="bi bi-envelope-fill"></i> Kontak
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Daftar Kursus</h1>
+            <p>Temukan kursus yang sempurna untuk mengembangkan skill Anda</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" class="form-control" id="searchInput" placeholder="Cari kursus...">
+            <i class="bi bi-search"></i>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h5>Filter Kategori</h5>
+            <button class="btn-filter active" data-category="semua">Semua</button>
+            <button class="btn-filter" data-category="programming">Programming</button>
+            <button class="btn-filter" data-category="design">Design</button>
+            <button class="btn-filter" data-category="business">Business</button>
+            <button class="btn-filter" data-category="data">Data Science</button>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="row g-4" id="coursesContainer">
+            <!-- Course Card 1 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="programming">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Programming</span>
+                        <h5 class="card-title">Web Development Lengkap</h5>
+                        <p class="instructor">Oleh: Budi Santoso</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 8 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.8 (245)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 199.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 2 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="programming">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Programming</span>
+                        <h5 class="card-title">Mobile App Development</h5>
+                        <p class="instructor">Oleh: Rina Wijaya</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 10 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.9 (312)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 249.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 3 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="data">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Data Science</span>
+                        <h5 class="card-title">Data Science & Python</h5>
+                        <p class="instructor">Oleh: Ahmad Rizki</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 12 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.7 (198)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 299.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 4 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="design">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Design</span>
+                        <h5 class="card-title">UI/UX Design Masterclass</h5>
+                        <p class="instructor">Oleh: Siti Nurhaliza</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 6 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.9 (156)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 179.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 5 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="business">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Business</span>
+                        <h5 class="card-title">Digital Marketing Pro</h5>
+                        <p class="instructor">Oleh: Hendra Kusuma</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 8 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.8 (267)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 149.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 6 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="programming">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Programming</span>
+                        <h5 class="card-title">Backend Development</h5>
+                        <p class="instructor">Oleh: Yanto Prawiro</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 10 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.8 (289)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 229.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 7 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="design">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Design</span>
+                        <h5 class="card-title">Graphic Design Advanced</h5>
+                        <p class="instructor">Oleh: Dina Marsela</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 7 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.7 (134)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 159.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 8 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="business">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Business</span>
+                        <h5 class="card-title">Entrepreneurship Basics</h5>
+                        <p class="instructor">Oleh: Bambang Sutrisno</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 6 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.6 (89)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 99.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Card 9 -->
+            <div class="col-md-6 col-lg-4 course-card" data-category="data">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="card-body">
+                        <span class="card-category">Data Science</span>
+                        <h5 class="card-title">Machine Learning Fundamentals</h5>
+                        <p class="instructor">Oleh: Wayan Suparta</p>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="bi bi-clock"></i> 12 minggu</span>
+                            <span class="meta-item rating"><i class="bi bi-star-fill"></i> 4.9 (201)</span>
+                        </div>
+                        <div class="price"><span class="price-label">Mulai dari</span> Rp 349.000</div>
+                        <a href="detail-kursus.html" class="btn-detail">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <i class="bi bi-search"></i>
+            <h3>Tidak ada kursus yang ditemukan</h3>
+            <p>Coba ubah filter atau cari dengan kata kunci yang berbeda</p>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                <li class="page-item"><a class="page-link active" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EdusmartFatur. Semua hak dilindungi.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Kami berkomitmen untuk memberikan pendidikan berkualitas tinggi untuk semua</p>
+            <div class="social-links">
+                <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+                <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Filter Functionality
+        const filterButtons = document.querySelectorAll('.btn-filter');
+        const courseCards = document.querySelectorAll('.course-card');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('emptyState');
+
+        function filterCourses() {
+            let visibleCount = 0;
+            let activeCategory = 'semua';
+
+            // Get active category
+            filterButtons.forEach(btn => {
+                if (btn.classList.contains('active')) {
+                    activeCategory = btn.getAttribute('data-category');
+                }
+            });
+
+            const searchTerm = searchInput.value.toLowerCase();
+
+            courseCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+
+                let matchCategory = activeCategory === 'semua' || category === activeCategory;
+                let matchSearch = title.includes(searchTerm);
+
+                if (matchCategory && matchSearch) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                filterCourses();
+            });
+        });
+
+        searchInput.addEventListener('input', filterCourses);
+
+        // Add fade in animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

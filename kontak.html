@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak & Pendaftaran - EdusmartFatur</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffc107 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .contact-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 2px;
+        }
+
+        /* Contact Cards */
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .icon-phone {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .icon-email {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .icon-location {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .icon-clock {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .contact-card h5 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .contact-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: #f5576c;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-control {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+            outline: none;
+        }
+
+        .form-control:valid {
+            border-color: #43e97b;
+        }
+
+        .form-control:invalid {
+            border-color: #f5576c;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-text {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .required {
+            color: #f5576c;
+        }
+
+        /* Button */
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+            color: white;
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-reset {
+            width: 100%;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 10px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Alert */
+        .alert-custom {
+            background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 100%);
+            border: none;
+            color: #2c3e50;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-custom strong {
+            color: #2c3e50;
+        }
+
+        .alert-success {
+            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .alert-danger {
+            background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+            color: #2c3e50;
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: #43e97b;
+            margin-bottom: 20px;
+        }
+
+        .success-message h3 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Checkbox */
+        .form-check {
+            margin-bottom: 20px;
+        }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-check-input:checked {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+
+        .form-check-label {
+            color: #666;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        /* Row Spacing */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-book-half"></i>
+                EdusmartFatur
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house-fill"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="daftar-kursus.html">
+                            <i class="bi bi-collection-fill"></i> Daftar Kursus
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="kontak.html">
+                            <i class="bi bi-envelope-fill"></i> Kontak
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Hubungi Kami</h1>
+            <p>Kami siap membantu menjawab pertanyaan Anda</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Alert Info -->
+        <div class="alert-custom" role="alert">
+            <i class="bi bi-info-circle-fill"></i> <strong>Selamat datang!</strong> Hubungi kami untuk informasi lebih lanjut tentang kursus atau daftar sekarang. Tim kami siap membantu Anda 24/7.
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2 class="section-title">Informasi Kontak Kami</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon icon-phone">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <h5>Telepon</h5>
+                        <p><a href="tel:+6287654321098">+62 876 5432 1098</a></p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Hari kerja, 08:00-17:00 WIB</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon icon-email">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <h5>Email</h5>
+                        <p><a href="mailto:info@EdusmartFatur.com">info@EdusmartFatur.com</a></p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Respon dalam 24 jam</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon icon-location">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h5>Alamat</h5>
+                        <p>Jl. Berlubang No. 1000<br>Samping Rumah, Indonesia</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Kantor pusat</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card">
+                        <div class="contact-icon icon-clock">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <h5>Jam Operasional</h5>
+                        <p>Senin - Jumat<br>08:00 - 17:00 WIB</p>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Sabtu - Minggu: Tutup</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="contact-section">
+            <h2 class="section-title">Formulir Pendaftaran & Kontak</h2>
+            <div class="form-section">
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <h3>Terima Kasih!</h3>
+                    <p>Formulir Anda telah berhasil dikirim. Kami akan menghubungi Anda dalam waktu 24 jam.</p>
+                    <button class="btn btn-primary" id="newFormBtn" style="background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border: none; padding: 10px 30px;">
+                        Isi Form Lagi
+                    </button>
+                </div>
+
+                <!-- Form -->
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div>
+                            <label for="firstName" class="form-label">
+                                Nama Depan <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Masukkan nama depan" required>
+                        </div>
+                        <div>
+                            <label for="lastName" class="form-label">
+                                Nama Belakang <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Masukkan nama belakang" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="email" class="form-label">
+                                Email <span class="required">*</span>
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Masukkan email Anda" required>
+                            <div class="form-text">Kami tidak akan membagikan email Anda kepada pihak lain</div>
+                        </div>
+                        <div>
+                            <label for="phone" class="form-label">
+                                No. Telepon <span class="required">*</span>
+                            </label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Masukkan nomor telepon" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course" class="form-label">
+                            Pilih Kursus <span class="required">*</span>
+                        </label>
+                        <select class="form-control" id="course" name="course" required>
+                            <option value="">-- Pilih Kursus --</option>
+                            <option value="web-dev">Web Development Lengkap</option>
+                            <option value="mobile-dev">Mobile App Development</option>
+                            <option value="data-science">Data Science & Python</option>
+                            <option value="ui-ux">UI/UX Design Masterclass</option>
+                            <option value="digital-marketing">Digital Marketing Pro</option>
+                            <option value="backend">Backend Development</option>
+                            <option value="graphic">Graphic Design Advanced</option>
+                            <option value="entrepreneurship">Entrepreneurship Basics</option>
+                            <option value="machine-learning">Machine Learning Fundamentals</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">
+                            Subjek Pertanyaan <span class="required">*</span>
+                        </label>
+                        <select class="form-control" id="subject" name="subject" required>
+                            <option value="">-- Pilih Subjek --</option>
+                            <option value="inquiry">Pertanyaan Umum</option>
+                            <option value="enrollment">Pertanyaan Pendaftaran</option>
+                            <option value="technical">Masalah Teknis</option>
+                            <option value="payment">Pertanyaan Pembayaran</option>
+                            <option value="certificate">Sertifikat</option>
+                            <option value="other">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">
+                            Pesan <span class="required">*</span>
+                        </label>
+                        <textarea class="form-control" id="message" name="message" placeholder="Tulis pesan atau pertanyaan Anda di sini..." required></textarea>
+                        <div class="form-text">Minimal 10 karakter</div>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="agreement" name="agreement" required>
+                        <label class="form-check-label" for="agreement">
+                            Saya setuju dengan <a href="#" style="color: #667eea; text-decoration: none;">kebijakan privasi</a> dan <a href="#" style="color: #667eea; text-decoration: none;">syarat dan ketentuan</a>
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                        <label class="form-check-label" for="newsletter">
+                            Saya ingin menerima update dan penawaran khusus dari EdusmartFatur
+                        </label>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px;">
+                        <button type="submit" class="btn-submit">
+                            <i class="bi bi-send-fill"></i> Kirim Pesan
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="contact-section">
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="accordion accordion-flush" id="faqAccordion1">
+                        <div class="accordion-item" style="border: none; border-bottom: 1px solid #eee; border-radius: 10px; margin-bottom: 15px; overflow: hidden;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="background: #f8f9fa; color: #2c3e50; font-weight: 600;">
+                                    Apakah ada jaminan uang kembali?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion1">
+                                <div class="accordion-body" style="padding: 20px; background: white;">
+                                    Ya, kami menawarkan jaminan uang kembali 100% selama 30 hari jika Anda tidak puas dengan kursus kami.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" style="border: none; border-bottom: 1px solid #eee; border-radius: 10px; margin-bottom: 15px; overflow: hidden;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="background: #f8f9fa; color: #2c3e50; font-weight: 600;">
+                                    Berapa lama akses kursus?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
+                                <div class="accordion-body" style="padding: 20px; background: white;">
+                                    Akses seumur hidup! Setelah mendaftar, Anda bisa mengakses semua materi kursus kapan saja, di mana saja.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="accordion accordion-flush" id="faqAccordion2">
+                        <div class="accordion-item" style="border: none; border-bottom: 1px solid #eee; border-radius: 10px; margin-bottom: 15px; overflow: hidden;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" style="background: #f8f9fa; color: #2c3e50; font-weight: 600;">
+                                    Apakah sertifikat diakui industri?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body" style="padding: 20px; background: white;">
+                                    Tentu saja! Sertifikat kami diakui oleh banyak perusahaan dan institusi pendidikan terkemuka.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" style="border: none; border-bottom: 1px solid #eee; border-radius: 10px; margin-bottom: 15px; overflow: hidden;">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" style="background: #f8f9fa; color: #2c3e50; font-weight: 600;">
+                                    Metode pembayaran apa saja yang diterima?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body" style="padding: 20px; background: white;">
+                                    Kami menerima transfer bank, e-wallet, dan kartu kredit. Lebih detail lagi di halaman pembayaran.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EdusmartFatur. Semua hak dilindungi.</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Kami berkomitmen untuk memberikan pendidikan berkualitas tinggi untuk semua</p>
+            <div class="social-links">
+                <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+                <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        const newFormBtn = document.getElementById('newFormBtn');
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate form
+            if (!form.checkValidity()) {
+                e.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            // Get form data
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            // Log form data (in real app, send to server)
+            console.log('Form Data:', data);
+
+            // Show success message
+            form.style.display = 'none';
+            successMessage.style.display = 'block';
+
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Reset form button
+        newFormBtn.addEventListener('click', function() {
+            form.reset();
+            form.classList.remove('was-validated');
+            form.style.display = 'block';
+            successMessage.style.display = 'none';
+            form.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Input validation feedback
+        const inputs = form.querySelectorAll('.form-control, .form-check-input');
+        inputs.forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.checkValidity() === false) {
+                    this.classList.add('is-invalid');
+                } else {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
